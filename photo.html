@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery 📸</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>📸 CELEBRATING YOU 📸</h1>
+        <img id="photo" alt="Birthday memory">
+        <h2 id="caption"></h2>
+        <button id="nextBtn">❤️ Next Photo</button>
+    </div>
+
+    <audio autoplay loop>
+        <source src="music/happybirthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const photos = [
+            "images/photo 1.jpg",
+            "images/photo 2.jpg",
+            "images/photo 3.jpg",
+            "images/photo 4.jpg",
+            "images/photo 5.jpg",
+            "images/photo 6.jpg",
+            "images/photo 7.jpg",
+            "images/photo 8.jpg",
+            "images/photo 9.jpg",
+            "images/photo 10.jpg"
+        ];
+
+        const captions = [
+            "Every smile of yours makes the world brighter. 🌸",
+            "Stay exactly the wonderful person you are. ❤️",
+            "You deserve every happiness in the world. ✨",
+            "Keep shining like always. 🌼",
+            "Never stop smiling. 😊",
+            "You're truly one of a kind. 💕",
+            "Every memory with you is precious. 🌷",
+            "May all your dreams come true. ⭐",
+            "Thank you for being such an amazing friend. 💖",
+            "And once again... Happy Birthday Ramya! 🎂❤️"
+        ];
+
+        // Read current index
+        let current = parseInt(localStorage.getItem("currentQuiz") || "0");
+
+        if (isNaN(current)) {
+            current = 0;
+        }
+
+        document.getElementById("photo").src = photos[current];
+        document.getElementById("caption").innerHTML = captions[current];
+
+        document.getElementById("nextBtn").onclick = function () {
+            current++;
+
+            if (current >= photos.length) {
+                localStorage.removeItem("currentQuiz");
+                window.location.href = "final.html";
+            } else {
+                localStorage.setItem("currentQuiz", current);
+                window.location.href = "quiz.html";
+            }
+        };
+    </script>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

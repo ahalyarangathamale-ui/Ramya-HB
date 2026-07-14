@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ramya ❤️</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.finalBox{
+text-align:center;
+animation:fade 2s;
+}
+
+#wait{
+font-size:40px;
+color:#ff4f93;
+}
+
+#message{
+display:none;
+}
+
+#message h1{
+font-size:60px;
+margin-bottom:25px;
+}
+
+#message p{
+font-size:24px;
+line-height:1.8;
+color:#555;
+max-width:700px;
+margin:auto;
+}
+
+#replay{
+display:none;
+margin-top:40px;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+}
+to{
+opacity:1;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container finalBox">
+
+<div id="wait">
+
+👀 Wait...
+
+<br><br>
+
+One Last Surprise...
+
+</div>
+
+<div id="message">
+
+<h1>🎂 Happy Birthday Ramya ❤️</h1>
+
+<p>
+
+May your life always be filled with
+
+happiness,
+
+love,
+
+success,
+
+good health
+
+and endless smiles. 🌸✨
+
+<br><br>
+
+Thank you for being such an amazing friend.
+
+Thank you for every laugh,
+
+every memory,
+
+and every moment.
+
+<br><br>
+
+Stay exactly the wonderful person you are.
+
+Never stop smiling.
+
+Because your smile makes everyone's day brighter.
+
+❤️
+
+<br><br>
+
+With lots of love,
+
+<br>
+
+<b>- Ahalya 💖</b>
+
+</p>
+
+<p style="margin-top: 30px; font-size: 18px;">Click these gifts for more surprises! 🎁</p>
+
+<div style="text-align: center; margin: 20px 0;">
+    <span class="gift-box">🎁</span>
+    <span class="gift-box">🎀</span>
+    <span class="gift-box">🎈</span>
+    <span class="gift-box">🎊</span>
+    <span class="gift-box">🎉</span>
+</div>
+
+<button id="replay">
+
+🔄 Replay The Surprise
+
+</button>
+
+<button style="margin-left: 15px; background: #ff1493;" onclick="window.location.href='love.html'">
+
+💋 One More Thing
+
+</button>
+
+</div>
+
+</div>
+
+<audio autoplay loop>
+    <source src="music/happybirthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+setTimeout(function(){
+
+document.getElementById("wait").style.display="none";
+
+document.getElementById("message").style.display="block";
+
+document.getElementById("replay").style.display="inline-block";
+
+localStorage.setItem("currentQuiz",0);
+
+},2500);
+
+document.getElementById("replay").onclick=function(){
+
+window.location.href="index.html";
+
+}
+
+</script>
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

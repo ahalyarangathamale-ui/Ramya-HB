@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You 💋</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .loveBox {
+            text-align: center;
+            animation: fade 2s;
+        }
+
+        .loveBox h1 {
+            font-size: 80px;
+            margin: 30px 0;
+            color: #ff1493;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .kiss-animation {
+            font-size: 100px;
+            margin: 40px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .message {
+            font-size: 32px;
+            color: #ff4f93;
+            font-weight: bold;
+            margin: 20px 0;
+            line-height: 2;
+        }
+
+        .ending {
+            font-size: 24px;
+            color: #555;
+            margin-top: 40px;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container loveBox">
+        <h1>💋 I Love You 💋</h1>
+        
+        <div class="kiss-animation">
+            💕😘💕
+        </div>
+
+        <p class="message">
+            Forever & Always ❤️
+        </p>
+
+        <div style="text-align: center; margin: 30px 0;">
+            <span class="gift-box">💕</span>
+            <span class="gift-box">😘</span>
+            <span class="gift-box">💖</span>
+            <span class="gift-box">💗</span>
+            <span class="gift-box">💝</span>
+        </div>
+
+        <p class="ending">
+            You mean the world to me! 🌍❤️
+        </p>
+
+        <button onclick="window.location.href='index.html'" style="margin-top: 30px;">
+            🔄 Start Over
+        </button>
+    </div>
+
+    <audio autoplay loop>
+        <source src="music/happybirthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

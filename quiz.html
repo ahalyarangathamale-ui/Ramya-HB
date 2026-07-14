@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Quiz 🎂</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.option{
+width:100%;
+margin:15px 0;
+padding:15px;
+font-size:20px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+background:#ff7eb3;
+color:white;
+transition:.3s;
+}
+
+.option:hover{
+transform:scale(1.03);
+background:#ff4f93;
+}
+
+#result{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+color:#ff1493;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎂 Birthday Quiz 🎂</h1>
+
+<h2 id="question"></h2>
+
+<button class="option" id="op1"></button>
+<button class="option" id="op2"></button>
+<button class="option" id="op3"></button>
+
+<div id="result"></div>
+
+</div>
+
+<audio autoplay loop>
+    <source src="music/happybirthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const quiz=[
+
+{
+q:"Who's the Birthday Queen today? 👑",
+o:["🐱 Cat","👑 Ramya","🦖 Dinosaur"],
+a:1
+},
+
+{
+q:"Who deserves the biggest cake? 🎂",
+o:["🍕 Pizza","👑 Ramya","🐧 Penguin"],
+a:1
+},
+
+{
+q:"Who makes everyone smile? 💕",
+o:["👻 Ghost","🦥 Sloth","👑 Ramya"],
+a:2
+},
+
+{
+q:"Who's today's main character? ✨",
+o:["👑 Ramya","🐸 Frog","🦄 Unicorn"],
+a:0
+},
+
+{
+q:"Who deserves unlimited gifts? 🎁",
+o:["🍌 Banana","👑 Ramya","🐼 Panda"],
+a:1
+},
+
+{
+q:"Who should smile forever? 😊",
+o:["👑 Ramya","🦖 T-Rex","🥔 Potato"],
+a:0
+},
+
+{
+q:"Who is awesome today? 🌸",
+o:["👽 Alien","👑 Ramya","🐒 Monkey"],
+a:1
+},
+
+{
+q:"Whose special day is it? 🎈",
+o:["👑 Ramya","🍩 Donut","🐧 Penguin"],
+a:0
+},
+
+{
+q:"Who deserves all the happiness? ❤️",
+o:["🦄 Unicorn","👑 Ramya","🐸 Frog"],
+a:1
+},
+
+{
+q:"Ready to unlock the next memory? 💖",
+o:["Yes!","No","Maybe"],
+a:0
+}
+
+];
+
+if (localStorage.getItem("currentQuiz")==null){localStorage.setItem("currentQuiz",0);}
+
+let current = parseInt(localStorage.getItem("currentQuiz") || "0");
+
+if (isNaN(current) || current < 0 || current >= quiz.length) {
+    current = 0;
+    localStorage.setItem("currentQuiz", "0");
+}
+
+document.getElementById("question").innerHTML=quiz[current].q;
+
+document.getElementById("op1").innerHTML=quiz[current].o[0];
+
+document.getElementById("op2").innerHTML=quiz[current].o[1];
+
+document.getElementById("op3").innerHTML=quiz[current].o[2];
+
+function choose(n){
+
+if (n == quiz[current].a) {
+
+    document.getElementById("result").innerHTML = "🎉 Correct!";
+
+    showToast("🎉 Hooray! You got it right! 🎉");
+
+    setTimeout(() => {
+
+        window.location.href = "photo.html";
+
+    }, 1200);
+
+}
+
+else{
+
+document.getElementById("result").innerHTML="😂 Nope! Try Again ❤️";
+
+}
+
+}
+
+document.getElementById("op1").onclick=()=>choose(0);
+
+document.getElementById("op2").onclick=()=>choose(1);
+
+document.getElementById("op3").onclick=()=>choose(2);
+
+</script>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
